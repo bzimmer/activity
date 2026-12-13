@@ -3,7 +3,7 @@ module github.com/bzimmer/activity
 go 1.27.3
 
 require (
-	github.com/bzimmer/httpwares v0.1.3
+	github.com/bzimmer/httpwares v0.1.4
 	github.com/martinlindhe/unit v0.0.0-20261006175143-1ad5ae96e924
 	github.com/stretchr/testify v1.12.1
 	github.com/twpayne/go-geom v1.7.0
