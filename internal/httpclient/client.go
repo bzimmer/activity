@@ -8,7 +8,6 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/bzimmer/httpwares"
 	"golang.org/x/oauth2"
 	"golang.org/x/time/rate"
 )
@@ -84,9 +83,9 @@ func ApplyRateLimiter[F Fault](c *Client[F], r *rate.Limiter) error {
 	if r == nil {
 		return errors.New("nil limiter")
 	}
-	c.HTTP.Transport = &httpwares.RateLimitTransport{
-		Limiter:   r,
-		Transport: c.HTTP.Transport,
+	c.HTTP.Transport = &rateLimitTransport{
+		limiter:   r,
+		transport: c.HTTP.Transport,
 	}
 	return nil
 }
@@ -94,8 +93,8 @@ func ApplyRateLimiter[F Fault](c *Client[F], r *rate.Limiter) error {
 // ApplyHTTPTracing wraps the HTTP client's transport with verbose logging when debug is true.
 func ApplyHTTPTracing[F Fault](c *Client[F], debug bool) error {
 	if debug {
-		c.HTTP.Transport = &httpwares.VerboseTransport{
-			Transport: c.HTTP.Transport,
+		c.HTTP.Transport = &verboseTransport{
+			transport: c.HTTP.Transport,
 		}
 	}
 	return nil
