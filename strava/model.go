@@ -378,6 +378,7 @@ type UpdatableActivity struct {
 	Trainer     *bool   `json:"trainer,omitempty"`
 	Hidden      *bool   `json:"hide_from_home,omitempty"`
 	Description *string `json:"description,omitempty"`
+	PrivateNote *string `json:"private_note,omitempty"`
 	Name        *string `json:"name,omitempty"`
 	SportType   *string `json:"sport_type,omitempty"`
 	GearID      *string `json:"gear_id,omitempty"`
