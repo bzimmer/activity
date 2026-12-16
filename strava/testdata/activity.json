@@ -35,6 +35,10 @@
     },
     "trainer": true,
     "commute": false,
+    "tags": [
+        "WithPet",
+        "Recovery"
+    ],
     "manual": false,
     "private": false,
     "flagged": false,

@@ -430,6 +430,7 @@ type Activity struct {
 	Map                      *Map                   `json:"map"`
 	Trainer                  bool                   `json:"trainer"`
 	Commute                  bool                   `json:"commute"`
+	Tags                     []string               `json:"tags,omitempty"`
 	Manual                   bool                   `json:"manual"`
 	Private                  bool                   `json:"private"`
 	Flagged                  bool                   `json:"flagged"`

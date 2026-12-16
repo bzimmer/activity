@@ -38,6 +38,7 @@ func TestActivity(t *testing.T) {
 			after: func(activity *strava.Activity, err error) {
 				a.NoError(err)
 				a.NotNil(activity)
+				a.Equal([]string{"WithPet", "Recovery"}, activity.Tags)
 			},
 		},
 		{
