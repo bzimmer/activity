@@ -316,6 +316,27 @@ func (s *ActivityService) Export(ctx context.Context, activityID int64) (*activi
 	return exp, nil
 }
 
+// Create a manual activity for the authenticated athlete. Unlike Upload,
+// the result carries no GPS or streams, but name, sport, tags and
+// visibility are set at creation.
+func (s *ActivityService) Create(ctx context.Context, act *ManualActivity) (*Activity, error) {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	if err := enc.Encode(act); err != nil {
+		return nil, err
+	}
+	req, err := s.client.newAPIRequest(ctx, http.MethodPost, "activities", &buf)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Add("Content-Type", "application/json")
+	res := new(Activity)
+	if err = s.client.do(req, res); err != nil {
+		return nil, err
+	}
+	return res, nil
+}
+
 // Update the given activity owned by the authenticated athlete
 func (s *ActivityService) Update(ctx context.Context, act *UpdatableActivity) (*Activity, error) {
 	var buf bytes.Buffer

@@ -590,3 +590,44 @@ func TestUpdate(t *testing.T) {
 		})
 	}
 }
+
+func TestCreate(t *testing.T) {
+	t.Parallel()
+	a := assert.New(t)
+
+	client, svr := newClientMust(func(mux *http.ServeMux) {
+		mux.HandleFunc("/activities", func(w http.ResponseWriter, r *http.Request) {
+			a.Equal(http.MethodPost, r.Method)
+			var act strava.ManualActivity
+			a.NoError(json.NewDecoder(r.Body).Decode(&act))
+			a.Equal("Devil's Challenge", act.Name)
+			a.Equal("Ride", act.SportType)
+			a.Equal("2001-09-09T06:30:00-05:00", act.StartDateLocal)
+			a.Equal(int64(2975), act.ElapsedTime)
+			a.NotNil(act.Distance)
+			a.Equal(25749.5, *act.Distance)
+			a.NotNil(act.Tags)
+			a.True(*act.Tags.WithPet)
+			a.NotNil(act.Visibility)
+			a.Equal("only_me", *act.Visibility)
+			http.ServeFile(w, r, "testdata/activity.json")
+		})
+	})
+	defer svr.Close()
+
+	dist := 25749.5
+	vis := "only_me"
+	trueVal := true
+	act, err := client.Activity.Create(context.Background(), &strava.ManualActivity{
+		Name:           "Devil's Challenge",
+		SportType:      "Ride",
+		StartDateLocal: "2001-09-09T06:30:00-05:00",
+		ElapsedTime:    2975,
+		Distance:       &dist,
+		Trainer:        &trueVal,
+		Visibility:     &vis,
+		Tags:           &strava.ActivityTags{WithPet: &trueVal},
+	})
+	a.NoError(err)
+	a.NotNil(act)
+}

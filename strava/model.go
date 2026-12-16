@@ -398,6 +398,22 @@ type UpdatableActivity struct {
 	Tags        *ActivityTags `json:"tags,omitempty"`
 }
 
+// ManualActivity represents a manually created activity (no GPS or
+// streams; attach those by uploading a file instead). StartDateLocal is
+// ISO 8601 local time with offset, e.g. 2001-09-09T06:30:00-05:00.
+type ManualActivity struct {
+	Name           string        `json:"name"`
+	SportType      string        `json:"sport_type"`
+	StartDateLocal string        `json:"start_date_local"`
+	ElapsedTime    int64         `json:"elapsed_time"`
+	Description    *string       `json:"description,omitempty"`
+	Distance       *float64      `json:"distance,omitempty"`
+	Trainer        *bool         `json:"trainer,omitempty"`
+	Commute        *bool         `json:"commute,omitempty"`
+	Visibility     *string       `json:"visibility,omitempty"`
+	Tags           *ActivityTags `json:"tags,omitempty"`
+}
+
 // Activity represents an activity
 type Activity struct {
 	ID                       int64                  `json:"id"`
