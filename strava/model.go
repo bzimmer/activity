@@ -371,17 +371,31 @@ type Photos struct {
 	Count           int  `json:"count"`
 }
 
+// ActivityTags represents Strava activity tags. Each field is a partial
+// update: nil leaves the tag unchanged, true adds it, false removes it.
+// WithKid is offered in Strava's UI; the API reference's supported set
+// currently lists only WithPet/Recovery/Competition/ForACause/Commute.
+type ActivityTags struct {
+	WithPet     *bool `json:"WithPet,omitempty"`
+	WithKid     *bool `json:"WithKid,omitempty"`
+	Recovery    *bool `json:"Recovery,omitempty"`
+	Competition *bool `json:"Competition,omitempty"`
+	ForACause   *bool `json:"ForACause,omitempty"`
+	Commute     *bool `json:"Commute,omitempty"`
+}
+
 // UpdatableActivity represents an activity with updatable attributes
 type UpdatableActivity struct {
-	ID          int64   `json:"id"`
-	Commute     *bool   `json:"commute,omitempty"`
-	Trainer     *bool   `json:"trainer,omitempty"`
-	Hidden      *bool   `json:"hide_from_home,omitempty"`
-	Description *string `json:"description,omitempty"`
-	PrivateNote *string `json:"private_note,omitempty"`
-	Name        *string `json:"name,omitempty"`
-	SportType   *string `json:"sport_type,omitempty"`
-	GearID      *string `json:"gear_id,omitempty"`
+	ID          int64         `json:"id"`
+	Commute     *bool         `json:"commute,omitempty"`
+	Trainer     *bool         `json:"trainer,omitempty"`
+	Hidden      *bool         `json:"hide_from_home,omitempty"`
+	Description *string       `json:"description,omitempty"`
+	PrivateNote *string       `json:"private_note,omitempty"`
+	Name        *string       `json:"name,omitempty"`
+	SportType   *string       `json:"sport_type,omitempty"`
+	GearID      *string       `json:"gear_id,omitempty"`
+	Tags        *ActivityTags `json:"tags,omitempty"`
 }
 
 // Activity represents an activity

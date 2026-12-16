@@ -521,10 +521,12 @@ func TestUpdate(t *testing.T) {
 		return &act
 	}
 
+	trueVal, falseVal := true, false
 	for _, tt := range []struct {
 		id     int64
 		name   string
 		hidden bool
+		tags   *strava.ActivityTags
 	}{
 		{
 			id:   1001,
@@ -534,6 +536,15 @@ func TestUpdate(t *testing.T) {
 			id:     1002,
 			name:   "hide",
 			hidden: true,
+		},
+		{
+			id:   1003,
+			name: "tags",
+			tags: &strava.ActivityTags{
+				WithPet:  &trueVal,
+				WithKid:  &trueVal,
+				Recovery: &falseVal,
+			},
 		},
 	} {
 		tt := tt
@@ -554,12 +565,23 @@ func TestUpdate(t *testing.T) {
 					a.True(*act.Hidden)
 					http.ServeFile(w, r, "testdata/activity.json")
 				})
+				mux.HandleFunc("/activities/1003", func(w http.ResponseWriter, r *http.Request) {
+					a.Equal(http.MethodPut, r.Method)
+					act := decoder(r)
+					a.NotNil(act.Tags)
+					a.True(*act.Tags.WithPet)
+					a.True(*act.Tags.WithKid)
+					a.False(*act.Tags.Recovery)
+					a.Nil(act.Tags.Competition)
+					http.ServeFile(w, r, "testdata/activity.json")
+				})
 			})
 			defer svr.Close()
 			update := &strava.UpdatableActivity{
 				ID:     tt.id,
 				Name:   &tt.name,
 				Hidden: &tt.hidden,
+				Tags:   tt.tags,
 			}
 			act, err := client.Activity.Update(context.Background(), update)
 			a.NoError(err)
