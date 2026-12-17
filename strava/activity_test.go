@@ -631,18 +631,3 @@ func TestCreate(t *testing.T) {
 	a.NoError(err)
 	a.NotNil(act)
 }
-
-func TestDelete(t *testing.T) {
-	t.Parallel()
-	a := assert.New(t)
-
-	client, svr := newClientMust(func(mux *http.ServeMux) {
-		mux.HandleFunc("/activities/12345", func(w http.ResponseWriter, r *http.Request) {
-			a.Equal(http.MethodDelete, r.Method)
-			w.WriteHeader(http.StatusNoContent)
-		})
-	})
-	defer svr.Close()
-
-	a.NoError(client.Activity.Delete(context.Background(), 12345))
-}

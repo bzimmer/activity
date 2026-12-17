@@ -356,13 +356,3 @@ func (s *ActivityService) Update(ctx context.Context, act *UpdatableActivity) (*
 	}
 	return res, nil
 }
-
-// Delete the given activity owned by the authenticated athlete.
-func (s *ActivityService) Delete(ctx context.Context, activityID int64) error {
-	uri := fmt.Sprintf("activities/%d", activityID)
-	req, err := s.client.newAPIRequest(ctx, http.MethodDelete, uri, nil)
-	if err != nil {
-		return err
-	}
-	return s.client.do(req, nil)
-}
