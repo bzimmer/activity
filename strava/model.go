@@ -373,11 +373,9 @@ type Photos struct {
 
 // ActivityTags represents Strava activity tags. Each field is a partial
 // update: nil leaves the tag unchanged, true adds it, false removes it.
-// WithKid is offered in Strava's UI; the API reference's supported set
-// currently lists only WithPet/Recovery/Competition/ForACause/Commute.
+// Strava's UI also offers WithKid, but it is not in the API's documented set.
 type ActivityTags struct {
 	WithPet     *bool `json:"WithPet,omitempty"`
-	WithKid     *bool `json:"WithKid,omitempty"`
 	Recovery    *bool `json:"Recovery,omitempty"`
 	Competition *bool `json:"Competition,omitempty"`
 	ForACause   *bool `json:"ForACause,omitempty"`

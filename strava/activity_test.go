@@ -543,7 +543,6 @@ func TestUpdate(t *testing.T) {
 			name: "tags",
 			tags: &strava.ActivityTags{
 				WithPet:  &trueVal,
-				WithKid:  &trueVal,
 				Recovery: &falseVal,
 			},
 		},
@@ -571,7 +570,6 @@ func TestUpdate(t *testing.T) {
 					act := decoder(r)
 					a.NotNil(act.Tags)
 					a.True(*act.Tags.WithPet)
-					a.True(*act.Tags.WithKid)
 					a.False(*act.Tags.Recovery)
 					a.Nil(act.Tags.Competition)
 					http.ServeFile(w, r, "testdata/activity.json")
