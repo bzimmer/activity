@@ -40,7 +40,8 @@ func New[F Fault](newFault func() F) *Client[F] {
 }
 
 // Do executes the HTTP request and populates v with the decoded response body.
-// If the response status indicates an error, a new F is decoded and returned.
+// If the response status indicates an error, a new F is decoded and returned; a
+// body which isn't JSON leaves F with the defaults from the HTTP status.
 func (c *Client[F]) Do(req *http.Request, v any) error {
 	ctx := req.Context()
 	res, err := c.HTTP.Do(req) //nolint:gosec // G704: false positive, taint analysis on http.Client
@@ -56,9 +57,9 @@ func (c *Client[F]) Do(req *http.Request, v any) error {
 
 	if res.StatusCode >= http.StatusBadRequest {
 		f := c.newFault()
-		if decErr := json.NewDecoder(res.Body).Decode(f); decErr != nil && !errors.Is(decErr, io.EOF) {
-			return decErr
-		}
+		// best effort: a gateway's error page is HTML, not the API's JSON, and
+		// the status says more about the failure than the decode error would
+		_ = json.NewDecoder(res.Body).Decode(f)
 		f.SetDefaults(res.StatusCode, http.StatusText(res.StatusCode))
 		return f
 	}

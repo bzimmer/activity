@@ -214,6 +214,32 @@ func TestDoDecodeErrors(t *testing.T) {
 	}
 }
 
+func TestDoNonJSONFault(t *testing.T) {
+	t.Parallel()
+
+	for _, status := range []int{http.StatusTooManyRequests, http.StatusBadGateway} {
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			t.Parallel()
+			a := assert.New(t)
+			c, svr := newClient(func(mux *http.ServeMux) {
+				mux.HandleFunc("/html", func(w http.ResponseWriter, _ *http.Request) {
+					w.Header().Set("Content-Type", "text/html")
+					w.WriteHeader(status)
+					_, _ = w.Write([]byte("<html><body>upstream error</body></html>"))
+				})
+			})
+			defer svr.Close()
+
+			req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, svr.URL+"/html", nil)
+			a.NoError(err)
+			var f *testFaultError
+			a.ErrorAs(c.Do(req, &struct{}{}), &f)
+			a.Equal(status, f.HTTPStatusCode())
+			a.Equal(http.StatusText(status), f.Error())
+		})
+	}
+}
+
 func TestDoContextCancelled(t *testing.T) {
 	t.Parallel()
 	a := assert.New(t)
